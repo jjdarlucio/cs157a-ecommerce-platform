@@ -41,3 +41,36 @@ class Store:
                            VALUES (?, ?, ?, ?, ?)""",
                             (customer, product, rating, comment.strip(), date.today().isoformat()))
 
+    def cart_id(self, customer):
+        row = self.db.execute("SELECT MAX(CartID) FROM ShoppingCarts WHERE CustomerID = ?", (customer,)).fetchone()
+        return row[0]
+
+    def cart(self, customer):
+        return self.rows("""SELECT p.ProductID, p.ProductName, ci.Quantity, p.Price,
+                            ci.Quantity * p.Price AS Subtotal
+                            FROM CartItems ci JOIN Products p USING (ProductID)
+                            WHERE ci.CartID = ? ORDER BY p.ProductName""", self.cart_id(customer))
+
+    def add(self, customer, product, qty):
+        if qty < 1:
+            raise ValueError("Enter a positive quantity.")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            cart = self.cart_id(customer)
+            if cart is None:
+                cart = self.db.execute("INSERT INTO ShoppingCarts (CustomerID, CreatedDate) VALUES (?, ?)",
+                                       (customer, date.today().isoformat())).lastrowid
+            self.db.execute("""INSERT INTO CartItems VALUES (?, ?, ?)
+                ON CONFLICT(CartID, ProductID) DO UPDATE SET Quantity = Quantity + excluded.Quantity""",
+                            (cart, product, qty))
+
+    def quantity(self, customer, product, qty):
+        with self.db:
+            self.db.execute("UPDATE CartItems SET Quantity = ? WHERE CartID = ? AND ProductID = ?",
+                            (qty, self.cart_id(customer), product))
+
+    def remove(self, customer, product):
+        with self.db:
+            self.db.execute("DELETE FROM CartItems WHERE CartID = ? AND ProductID = ?",
+                            (self.cart_id(customer), product))
+
