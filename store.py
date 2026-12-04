@@ -21,3 +21,23 @@ class Store:
     def rows(self, sql, *values):
         return self.db.execute(sql, values).fetchall()
 
+    def customers(self):
+        return self.rows("SELECT CustomerID, Name FROM Customers ORDER BY Name")
+
+    def products(self, query="", category=""):
+        return self.rows("""SELECT p.*, COALESCE(i.StockQuantity, 0) AS StockQuantity
+            FROM Products p LEFT JOIN Inventory i USING (ProductID)
+            WHERE instr(lower(p.ProductName || ' ' || p.Description), lower(?)) > 0
+              AND (? = '' OR p.Category = ? COLLATE NOCASE) ORDER BY p.ProductName""",
+            query.strip(), category.strip(), category.strip())
+
+    def reviews(self, product):
+        return self.rows("""SELECT r.*, c.Name FROM Reviews r JOIN Customers c USING (CustomerID)
+                            WHERE ProductID = ? ORDER BY ReviewID DESC""", product)
+
+    def review(self, customer, product, rating, comment):
+        with self.db:
+            self.db.execute("""INSERT INTO Reviews (CustomerID, ProductID, Rating, Comment, ReviewDate)
+                           VALUES (?, ?, ?, ?, ?)""",
+                            (customer, product, rating, comment.strip(), date.today().isoformat()))
+
