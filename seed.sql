@@ -1,0 +1,138 @@
+-- Fictional demonstration data: 15 rows per table.
+
+INSERT INTO Products (ProductID, ProductName, Description, Category, Price) VALUES
+    (1, 'Notebook', 'Demo catalog item: Notebook', 'Office', 649),
+    (2, 'Desk Lamp', 'Demo catalog item: Desk Lamp', 'Electronics', 799),
+    (3, 'Wireless Mouse', 'Demo catalog item: Wireless Mouse', 'Electronics', 949),
+    (4, 'Water Bottle', 'Demo catalog item: Water Bottle', 'Travel', 1099),
+    (5, 'Canvas Tote', 'Demo catalog item: Canvas Tote', 'Travel', 1249),
+    (6, 'USB Cable', 'Demo catalog item: USB Cable', 'Office', 1399),
+    (7, 'Travel Mug', 'Demo catalog item: Travel Mug', 'Electronics', 1549),
+    (8, 'Backpack', 'Demo catalog item: Backpack', 'Electronics', 1699),
+    (9, 'Pencil Set', 'Demo catalog item: Pencil Set', 'Travel', 1849),
+    (10, 'Phone Stand', 'Demo catalog item: Phone Stand', 'Travel', 1999),
+    (11, 'Desk Mat', 'Demo catalog item: Desk Mat', 'Office', 2149),
+    (12, 'Lunch Box', 'Demo catalog item: Lunch Box', 'Electronics', 2299),
+    (13, 'Book Light', 'Demo catalog item: Book Light', 'Electronics', 2449),
+    (14, 'Headphones', 'Demo catalog item: Headphones', 'Travel', 2599),
+    (15, 'Planner', 'Demo catalog item: Planner', 'Travel', 2749);
+
+INSERT INTO Customers (CustomerID, Name, Email, ShippingAddress) VALUES
+    (1, 'Demo Customer 01', 'customer01@example.com', '101 Sample Ave'),
+    (2, 'Demo Customer 02', 'customer02@example.com', '102 Sample Ave'),
+    (3, 'Demo Customer 03', 'customer03@example.com', '103 Sample Ave'),
+    (4, 'Demo Customer 04', 'customer04@example.com', '104 Sample Ave'),
+    (5, 'Demo Customer 05', 'customer05@example.com', '105 Sample Ave'),
+    (6, 'Demo Customer 06', 'customer06@example.com', '106 Sample Ave'),
+    (7, 'Demo Customer 07', 'customer07@example.com', '107 Sample Ave'),
+    (8, 'Demo Customer 08', 'customer08@example.com', '108 Sample Ave'),
+    (9, 'Demo Customer 09', 'customer09@example.com', '109 Sample Ave'),
+    (10, 'Demo Customer 10', 'customer10@example.com', '110 Sample Ave'),
+    (11, 'Demo Customer 11', 'customer11@example.com', '111 Sample Ave'),
+    (12, 'Demo Customer 12', 'customer12@example.com', '112 Sample Ave'),
+    (13, 'Demo Customer 13', 'customer13@example.com', '113 Sample Ave'),
+    (14, 'Demo Customer 14', 'customer14@example.com', '114 Sample Ave'),
+    (15, 'Demo Customer 15', 'customer15@example.com', '115 Sample Ave');
+
+INSERT INTO Inventory (ProductID, StockQuantity) VALUES
+    (1, 11),
+    (2, 12),
+    (3, 13),
+    (4, 14),
+    (5, 15),
+    (6, 16),
+    (7, 17),
+    (8, 18),
+    (9, 19),
+    (10, 20),
+    (11, 21),
+    (12, 22),
+    (13, 23),
+    (14, 24),
+    (15, 25);
+
+INSERT INTO ShoppingCarts (CartID, CustomerID, CreatedDate) VALUES
+    (1, 1, '2026-11-01'),
+    (2, 2, '2026-11-02'),
+    (3, 3, '2026-11-03'),
+    (4, 4, '2026-11-04'),
+    (5, 5, '2026-11-05'),
+    (6, 6, '2026-11-06'),
+    (7, 7, '2026-11-07'),
+    (8, 8, '2026-11-08'),
+    (9, 9, '2026-11-09'),
+    (10, 10, '2026-11-10'),
+    (11, 11, '2026-11-11'),
+    (12, 12, '2026-11-12'),
+    (13, 13, '2026-11-13'),
+    (14, 14, '2026-11-14'),
+    (15, 15, '2026-11-15');
+
+INSERT INTO CartItems (CartID, ProductID, Quantity) VALUES
+    (1, 1, 2),
+    (2, 2, 3),
+    (3, 3, 1),
+    (4, 4, 2),
+    (5, 5, 3),
+    (6, 6, 1),
+    (7, 7, 2),
+    (8, 8, 3),
+    (9, 9, 1),
+    (10, 10, 2),
+    (11, 11, 3),
+    (12, 12, 1),
+    (13, 13, 2),
+    (14, 14, 3),
+    (15, 15, 1);
+
+INSERT INTO Orders (OrderID, CustomerID, OrderDate, Status, ShippingAddress) VALUES
+    (1, 1, '2026-11-01', 'Delivered', '101 Sample Ave'),
+    (2, 2, '2026-11-02', 'Delivered', '102 Sample Ave'),
+    (3, 3, '2026-11-03', 'Delivered', '103 Sample Ave'),
+    (4, 4, '2026-11-04', 'Delivered', '104 Sample Ave'),
+    (5, 5, '2026-11-05', 'Delivered', '105 Sample Ave'),
+    (6, 6, '2026-11-06', 'Delivered', '106 Sample Ave'),
+    (7, 7, '2026-11-07', 'Delivered', '107 Sample Ave'),
+    (8, 8, '2026-11-08', 'Delivered', '108 Sample Ave'),
+    (9, 9, '2026-11-09', 'Delivered', '109 Sample Ave'),
+    (10, 10, '2026-11-10', 'Delivered', '110 Sample Ave'),
+    (11, 11, '2026-11-11', 'Delivered', '111 Sample Ave'),
+    (12, 12, '2026-11-12', 'Delivered', '112 Sample Ave'),
+    (13, 13, '2026-11-13', 'Delivered', '113 Sample Ave'),
+    (14, 14, '2026-11-14', 'Delivered', '114 Sample Ave'),
+    (15, 15, '2026-11-15', 'Delivered', '115 Sample Ave');
+
+INSERT INTO OrderItems (OrderID, ProductID, Quantity, UnitPrice) VALUES
+    (1, 1, 1, 649),
+    (2, 2, 1, 799),
+    (3, 3, 1, 949),
+    (4, 4, 1, 1099),
+    (5, 5, 1, 1249),
+    (6, 6, 1, 1399),
+    (7, 7, 1, 1549),
+    (8, 8, 1, 1699),
+    (9, 9, 1, 1849),
+    (10, 10, 1, 1999),
+    (11, 11, 1, 2149),
+    (12, 12, 1, 2299),
+    (13, 13, 1, 2449),
+    (14, 14, 1, 2599),
+    (15, 15, 1, 2749);
+
+INSERT INTO Reviews (ReviewID, CustomerID, ProductID, Rating, Comment, ReviewDate) VALUES
+    (1, 1, 1, 4, 'Would buy again.', '2026-11-01'),
+    (2, 2, 2, 5, 'Useful and easy to use.', '2026-11-02'),
+    (3, 3, 3, 3, 'Works as expected.', '2026-11-03'),
+    (4, 4, 4, 4, 'Would buy again.', '2026-11-04'),
+    (5, 5, 5, 5, 'Useful and easy to use.', '2026-11-05'),
+    (6, 6, 6, 3, 'Works as expected.', '2026-11-06'),
+    (7, 7, 7, 4, 'Would buy again.', '2026-11-07'),
+    (8, 8, 8, 5, 'Useful and easy to use.', '2026-11-08'),
+    (9, 9, 9, 3, 'Works as expected.', '2026-11-09'),
+    (10, 10, 10, 4, 'Would buy again.', '2026-11-10'),
+    (11, 11, 11, 5, 'Useful and easy to use.', '2026-11-11'),
+    (12, 12, 12, 3, 'Works as expected.', '2026-11-12'),
+    (13, 13, 13, 4, 'Would buy again.', '2026-11-13'),
+    (14, 14, 14, 5, 'Useful and easy to use.', '2026-11-14'),
+    (15, 15, 15, 3, 'Works as expected.', '2026-11-15');
+
