@@ -1,3 +1,35 @@
+import sqlite3
+import unittest
+from store import Store
+
+class StoreTests(unittest.TestCase):
+    def setUp(self):
+        self.store = Store(":memory:")
+        self.addCleanup(self.store.db.close)
+
+    def test_seed_and_constraints(self):
+        db = self.store.db
+        tables = ("Products", "Customers", "Inventory", "ShoppingCarts",
+                  "CartItems", "Orders", "OrderItems", "Reviews")
+        for table in tables:
+            with self.subTest(table=table):
+                self.assertEqual(db.execute(f"SELECT count(*) FROM {table}").fetchone()[0], 15)
+                columns = [r["name"] for r in db.execute(f"PRAGMA table_info({table})")]
+                clause = " OR ".join(f'"{col}" IS NULL' for col in columns)
+                self.assertEqual(db.execute(f"SELECT count(*) FROM {table} WHERE {clause}").fetchone()[0], 0)
+        self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        for sql in ("INSERT INTO CartItems VALUES (1000, 1, 1)", "INSERT INTO CartItems VALUES (1, 1, 1)",
+                    "UPDATE CartItems SET Quantity=0", "UPDATE Products SET Category=NULL",
+                    "UPDATE Inventory SET StockQuantity=-1"):
+            with self.assertRaises(sqlite3.IntegrityError), db:
+                db.execute(sql)
+
+    def test_cart_crud_and_customer_scope(self):
+        s = self.store
+        s.add(1, 2, 1)
+        s.add(1, 2, 2)
+        self.assertEqual({r["ProductID"]: r["Quantity"] for r in s.cart(1)}[2], 3)
+        s.quantity(1, 2, 5)
         self.assertEqual({r["ProductID"]: r["Quantity"] for r in s.cart(1)}[2], 5)
         s.remove(1, 2)
         self.assertNotIn(2, [r["ProductID"] for r in s.cart(1)])
@@ -65,4 +97,3 @@
 
 if __name__ == "__main__":
     unittest.main()
-
