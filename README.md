@@ -12,6 +12,14 @@ python3 app.py
 
 On Windows, use `py app.py`. No `pip install` is needed (see `requirements.txt`: Python 3.9+ with Tkinter). The database is created automatically on first launch.
 
+**If you see `No module named '_tkinter'`**, install Tkinter for your Python (it can't be installed with `pip`):
+
+- macOS (Homebrew): `brew install python-tk@3.13` (match your Python version)
+- Ubuntu/Debian: `sudo apt install python3-tk`
+- Windows / python.org installer: Tkinter is already included
+
+Check with `python3 -m tkinter`, which should open a small test window.
+
 ## Run in VS Code
 
 1. Open this folder in VS Code and select **Terminal → New Terminal**.
