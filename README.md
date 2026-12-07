@@ -2,6 +2,16 @@
 
 A Python desktop application for CS 157A, by Moke Wu, Joshua Darlucio, and Hugh Nguyen. It uses Tkinter for the interface and SQLite for storage. Python's built-in `sqlite3` connector executes SQL directly.
 
+## Quick start
+
+```bash
+git clone https://github.com/jjdarlucio/cs157a-ecommerce-platform.git
+cd cs157a-ecommerce-platform
+python3 app.py
+```
+
+On Windows, use `py app.py`. No `pip install` is needed (see `requirements.txt`: Python 3.9+ with Tkinter). The database is created automatically on first launch.
+
 ## Run in VS Code
 
 1. Open this folder in VS Code and select **Terminal → New Terminal**.
@@ -15,6 +25,7 @@ There are no third-party Python dependencies. The window requires a desktop sess
 
 | File | Purpose |
 |---|---|
+| `requirements.txt` | Python/Tkinter requirements (no third-party packages) |
 | `app.py` | Presentation layer: desktop screens and forms |
 | `store.py` | Application layer: business rules, SQL queries, and transactions |
 | `schema.sql`, `seed.sql`, `ecommerce.db` | Data layer: table definitions, sample inserts, and ready-to-use database |

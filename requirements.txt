@@ -1,0 +1,7 @@
+# Campus Shop has no third-party Python dependencies.
+# It only uses the standard library (tkinter, sqlite3, argparse, decimal, unittest).
+#
+# Requirements:
+#   - Python 3.9 or newer
+#   - Tkinter (bundled with python.org installers; on Debian/Ubuntu run:
+#     sudo apt install python3-tk)
