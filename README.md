@@ -25,7 +25,7 @@ Check with `python3 -m tkinter`, which should open a small test window.
 1. Open this folder in VS Code and select **Terminal → New Terminal**.
 2. Check that Python 3 and Tkinter are available: `python3 -m tkinter`. A small test window should open. On Windows, use `py` instead of `python3` if needed.
 3. Run `python3 app.py`. On first launch the app creates `ecommerce.db` and populates all eight tables with 15 fictional records each. Changes are saved between launches.
-4. Pick **Demo Customer 01** to shop, or **Administrator** to manage products, inventory, and orders. The profile selector is for local demonstrations; it does not authenticate users.
+4. Pick **any user (ie. Elena Martinez)** to shop, or **Administrator** to manage products, inventory, and orders. The profile selector is for local demonstrations; it does not authenticate users.
 
 There are no third-party Python dependencies. The window requires a desktop session with Tk support. To try changes without modifying your main database, run `python3 app.py --database practice.db`.
 
