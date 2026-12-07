@@ -1,45 +1,87 @@
 # Campus Shop: E-commerce Platform Database System
 
-A Python desktop application for CS 157A, by Moke Wu, Joshua Darlucio, and Hugh Nguyen. It uses Tkinter for the interface and SQLite for storage. Python's built-in `sqlite3` connector executes SQL directly.
+**Team:** Moke Wu, Joshua Darlucio, and Hugh Nguyen
 
-## Quick start
+## Overview
 
-```bash
-git clone https://github.com/jjdarlucio/cs157a-ecommerce-platform.git
-cd cs157a-ecommerce-platform
-python3 app.py
+Campus Shop is a Python desktop application for CS 157A. Customers can browse products, manage shopping carts, place orders, and write reviews. Administrators can update products, inventory, and order statuses.
+
+The application follows a three-tier architecture: a Tkinter interface, Python application logic, and a SQLite database. Python's built-in `sqlite3` connector executes SQL directly for SELECT, INSERT, UPDATE, and DELETE operations.
+
+## Requirements
+
+- Python 3.10 or newer with Tkinter.
+- A computer with a desktop interface.
+- No third-party Python packages, `pip install`, or database server are required.
+
+## Setup and Run in VS Code
+
+Download or unzip the project, open the folder containing `run.py` in VS Code, and select **Terminal → New Terminal**.
+
+Check Tkinter:
+
+```sh
+python3 -m tkinter
 ```
 
-On Windows, use `py app.py`. No `pip install` is needed (see `requirements.txt`: Python 3.9+ with Tkinter). The database is created automatically on first launch.
+Close the test window, then start the app:
 
-**If you see `No module named '_tkinter'`**, install Tkinter for your Python (it can't be installed with `pip`):
+```sh
+python3 run.py
+```
 
-- macOS (Homebrew): `brew install python-tk@3.13` (match your Python version)
-- Ubuntu/Debian: `sudo apt install python3-tk`
-- Windows / python.org installer: Tkinter is already included
+On Windows, use `py` instead of `python3` if needed. If you see `No module named '_tkinter'`, install Tcl/Tk support for your Python version. Tkinter cannot be installed with `pip`.
 
-Check with `python3 -m tkinter`, which should open a small test window.
+## Choose a Customer or Administrator
 
-## Run in VS Code
+Open the **Customer / role** dropdown near the top of the application window.
 
-1. Open this folder in VS Code and select **Terminal → New Terminal**.
-2. Check that Python 3 and Tkinter are available: `python3 -m tkinter`. A small test window should open. On Windows, use `py` instead of `python3` if needed.
-3. Run `python3 app.py`. On first launch the app creates `ecommerce.db` and populates all eight tables with 15 fictional records each. Changes are saved between launches.
-4. Pick **any user (ie. Elena Martinez)** to shop, or **Administrator** to manage products, inventory, and orders. The profile selector is for local demonstrations; it does not authenticate users.
+- **Customer:** Select a name, such as **Elena Martinez**, to browse products, manage that customer's shopping cart, place orders, write reviews, and view their order history.
+- **Administrator:** Select **Administrator** to add or edit products and stock in **Manage products**, or view all orders and change their status in **Orders**.
 
-There are no third-party Python dependencies. The window requires a desktop session with Tk support. To try changes without modifying your main database, run `python3 app.py --database practice.db`.
+Use the same dropdown to switch profiles at any time. The displayed data and available actions update automatically. No username or password is required; the selector is for local demonstrations and does not authenticate users.
 
-## Project files
+## Database Configuration
+
+The default database is `data/ecommerce.db`. A missing or empty database is initialized automatically from `db/create_schema.sql` and `db/initialize_data.sql`, with 15 fictional records in each of the eight tables. Existing databases keep their saved changes.
+
+No database username or password is required. The application enables SQLite foreign-key enforcement when it connects. Source and SQL files need read access. The database and its parent folder need read/write access so SQLite can create journal files. No fixed absolute path is required.
+
+To create a separate database with the initial records, use a new filename:
+
+```sh
+python3 run.py --database data/practice.db
+```
+
+Custom relative paths start from the terminal's current folder. Absolute paths are also supported.
+
+## Testing
+
+Run the tests from the project folder:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+The tests use separate temporary databases and do not change the application's saved data.
+
+Run the read-only restocking query against the same database used by the app:
+
+```sh
+python3 src/demo_query.py --database data/ecommerce.db
+```
+
+## Project Files
 
 | File | Purpose |
 |---|---|
-| `requirements.txt` | Python/Tkinter requirements (no third-party packages) |
-| `app.py` | Presentation layer: desktop screens and forms |
-| `store.py` | Application layer: business rules, SQL queries, and transactions |
-| `schema.sql`, `seed.sql`, `ecommerce.db` | Data layer: table definitions, sample inserts, and ready-to-use database |
-| `design/` | Lecture-style ER diagram as PNG and editable draw.io file |
-| `REPORT.md` | Project report, schema, normalization rationale, and feature workflows |
-| `DEMO.md` | Presentation outline and demonstration steps |
-| `test_store.py` | Automated checks of seed data, constraints, cart operations, and checkout |
-
-Run `python3 -m unittest -v` to verify the database and application logic without opening a window.
+| `run.py` | Starts the application. |
+| `src/app.py` | Presentation layer: screens, forms, and input handling. |
+| `src/store.py` | Application layer: database connection, SQL, business rules, and transactions. |
+| `src/demo_query.py` | Custom query listing products with 12 or fewer units in stock. |
+| `db/create_schema.sql` | Creates all tables, keys, constraints, and indexes. |
+| `db/initialize_data.sql` | Inserts 15 complete records into each table. |
+| `data/ecommerce.db` | Populated SQLite database. |
+| `tests/test_store.py` | Tests data, constraints, CRUD, checkout, and persistence. |
+| `docs/ER_Diagram.png` | ER diagram. |
+| `docs/Progress_History.xlsx` | Documented project checkpoints. |
